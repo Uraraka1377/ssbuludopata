@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smash Bros Apuestas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="ssbulogo.png" type="image/png">
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <h1><i class="fas fa-gamepad"></i> SMASH BROS APUESTAS</h1>
+            <p class="subtitle">Sistema de apuestas múltiples por partida</p>
+        </header>
+
+        <!-- PESTAÑAS -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="jugadores">Jugadores</button>
+            <button class="tab-btn" data-tab="partidas">Partidas</button>
+            <button class="tab-btn" data-tab="apuesta">Nueva Apuesta</button>
+            <button class="tab-btn" data-tab="pote">Pote</button>
+        </div>
+
+        <!-- PESTAÑA JUGADORES -->
+        <div class="tab-content active" id="jugadores">
+            <h2><i class="fas fa-users"></i> Jugadores Fijos</h2>
+            <div class="input-group">
+                <input type="text" id="nuevoJugador" placeholder="Nombre del jugador">
+                <button id="agregarJugador"><i class="fas fa-plus"></i> Agregar</button>
+            </div>
+            
+            <div class="input-group">
+                <input type="text" id="nuevoInvitado" placeholder="Nombre de invitado">
+                <button id="agregarInvitado"><i class="fas fa-user-clock"></i> Invitado</button>
+            </div>
+            
+            <h3>Lista de Jugadores:</h3>
+            <ul id="listaJugadores"></ul>
+        </div>
+
+        <!-- PESTAÑA PARTIDAS -->
+        <div class="tab-content" id="partidas">
+            <h2><i class="fas fa-layer-group"></i> Partidas con Apuestas Múltiples</h2>
+            
+            <div class="nueva-partida-card">
+                <h3><i class="fas fa-plus-circle"></i> Nueva Partida</h3>
+                
+                <div class="form-group">
+                    <label>Fecha de la partida:</label>
+                    <input type="date" id="fechaPartida">
+                </div>
+                
+                <div class="form-group">
+                    <label>Hora:</label>
+                    <input type="time" id="horaPartida">
+                </div>
+                
+                <div class="form-group">
+                    <label>Notas (opcional):</label>
+                    <input type="text" id="notasPartida" placeholder="Ej: Torneo mensual, Amistoso, etc.">
+                </div>
+                
+                <button id="crearPartida" class="btn-primary">
+                    <i class="fas fa-chess-board"></i> Crear Nueva Partida
+                </button>
+            </div>
+            
+            <h3 style="margin-top: 40px;">Partidas Activas</h3>
+            <div id="listaPartidas"></div>
+            
+            <h3 style="margin-top: 40px;">Partidas Finalizadas</h3>
+            <div id="partidasFinalizadas"></div>
+        </div>
+
+        <!-- PESTAÑA NUEVA APUESTA -->
+        <div class="tab-content" id="apuesta">
+            <h2><i class="fas fa-coins"></i> Nueva Apuesta</h2>
+            
+            <!-- SELECTOR DE PARTIDA -->
+            <div class="form-group" style="background: rgba(0, 173, 181, 0.1); padding: 15px; border-radius: 10px;">
+                <label>Partida asociada:</label>
+                <div class="partida-select-container">
+                    <div class="partida-select" id="partidaSelector">
+                        <span id="partidaTexto">Seleccionar partida activa...</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="partida-opciones" id="partidaOpciones"></div>
+                </div>
+                <input type="hidden" id="partidaId" value="">
+                <small>Selecciona una partida activa o crea una nueva en la pestaña "Partidas"</small>
+            </div>
+            
+            <!-- APUESTAS EXISTENTES EN LA PARTIDA -->
+            <div id="apuestasExistentesContainer"></div>
+            
+            <!-- TIPO DE APUESTA -->
+            <div class="form-group">
+                <label>Tipo de apuesta:</label>
+                <div class="tipo-apuesta-container">
+                    <div class="tipo-apuesta-select" id="tipoApuestaSelector">
+                        <span id="tipoApuestaTexto">Normal (gana el vencedor)</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    
+                    <div class="tipo-apuesta-opciones" id="tipoApuestaOpciones">
+                        <div class="opcion-apuesta" data-value="normal">
+                            <i class="fas fa-trophy"></i>
+                            <span>Normal (gana el vencedor)</span>
+                        </div>
+                        <div class="opcion-apuesta" data-value="primer_ko">
+                            <i class="fas fa-fist-raised"></i>
+                            <span>Primer KO</span>
+                        </div>
+                        <div class="opcion-apuesta" data-value="tiempo">
+                            <i class="fas fa-stopwatch"></i>
+                            <span>Por %</span>
+                        </div>
+                        <div class="opcion-apuesta" data-value="combo">
+                            <i class="fas fa-bolt"></i>
+                            <span>Apuesta Misteriosa!</span>
+                        </div>
+                    </div>
+                </div>
+                <input type="hidden" id="tipoApuesta" value="normal">
+            </div>
+            
+            <!-- HANDICAP -->
+            <div class="form-group">
+                <label>Handicap específico:</label>
+                <input type="text" id="handicap" placeholder="Ej: Sin items, 2 vidas, 3 stocks">
+            </div>
+            
+            <!-- APUESTA FINAL -->
+            <div class="form-group" style="background: rgba(255, 215, 0, 0.1); padding: 15px; border-radius: 10px; border-left: 4px solid #ffd700;">
+                <label style="color: #ffd700; font-weight: bold;">
+                    <input type="checkbox" id="esApuestaFinal" style="margin-right: 10px;">
+                    <i class="fas fa-trophy"></i> ¡ES APUESTA FINAL!
+                </label>
+                <p style="margin-top: 10px; color: #ffcc00; font-size: 0.9rem;">
+                    Al marcar esta opción, el <strong>pote acumulado (actualmente: <span id="poteActualMini">0</span> monedas)</strong> 
+                    se sumará al premio total.
+                </p>
+                <div id="infoPoteFinal" style="display: none; margin-top: 10px; padding: 10px; background: rgba(255, 215, 0, 0.2); border-radius: 5px;">
+                    <p><strong>⚠️ ADVERTENCIA:</strong> Esta apuesta consumirá TODO el pote acumulado.</p>
+                </div>
+            </div>
+            
+            <!-- PARTICIPANTES -->
+            <h3>Participantes y apuestas:</h3>
+            <div id="participantesContainer"></div>
+            
+            <button id="agregarParticipante"><i class="fas fa-user-plus"></i> Agregar Participante</button>
+            
+            <div class="actions" style="margin-top: 30px;">
+                <button id="calcularApuesta" class="btn-primary"><i class="fas fa-calculator"></i> Guardar Apuesta</button>
+            </div>
+        </div>
+
+        <!-- PESTAÑA POTE -->
+        <div class="tab-content" id="pote">
+            <h2><i class="fas fa-piggy-bank"></i> Pote Acumulado</h2>
+            <div class="pote-info">
+                <div class="pote-monto">
+                    <span class="pote-label">POTE ACTUAL:</span>
+                    <span class="pote-valor" id="poteActual">0</span>
+                    <span class="pote-monedas">monedas</span>
+                </div>
+                <p class="pote-desc">El excedente de las apuestas se suma aquí y se reparte en la final.</p>
+            </div>
+            
+            <h3>Historial del pote:</h3>
+            <ul id="historialPote"></ul>
+            
+            <button id="reiniciarPote" class="btn-danger"><i class="fas fa-redo"></i> Reiniciar Pote (final jugada)</button>
+            
+            <div style="margin-top: 40px; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 10px;">
+                <h4><i class="fas fa-database"></i> Respaldo de Datos</h4>
+                <p>Guarda tus datos para no perderlos:</p>
+                <div style="display: flex; gap: 15px; margin-top: 15px;">
+                    <button onclick="exportarDatos()" style="background: #6c757d;">
+                        <i class="fas fa-download"></i> Exportar Datos
+                    </button>
+                    <button onclick="importarDatos()" style="background: #6c757d;">
+                        <i class="fas fa-upload"></i> Importar Datos
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>© 2023 Smash Bros Apuestas | Diseñado para partidas entre amigos</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

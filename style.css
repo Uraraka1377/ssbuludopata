@@ -1,0 +1,521 @@
+/* ===== ESTILOS GENERALES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #fff;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #00adb5;
+}
+
+h1 {
+    color: #00adb5;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.subtitle {
+    color: #bbbbbb;
+    font-size: 1rem;
+}
+
+/* PESTAÑAS */
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    border-radius: 15px;
+}
+
+.tab-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #eeeeee;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.tab-btn:hover {
+    background: rgba(0, 173, 181, 0.2);
+}
+
+.tab-btn.active {
+    background: #00adb5;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 173, 181, 0.4);
+}
+
+/* CONTENIDO DE PESTAÑAS */
+.tab-content {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2, h3, h4 {
+    color: #00adb5;
+    margin: 20px 0 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+h2 i, h3 i, h4 i {
+    font-size: 1.2em;
+}
+
+/* FORMULARIOS */
+.input-group, .form-group {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.input-group input, .form-group input {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 15px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+.input-group input:focus, .form-group input:focus {
+    outline: none;
+    border-color: #00adb5;
+}
+
+button {
+    padding: 12px 25px;
+    background: #393e46;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+button:hover {
+    background: #00adb5;
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: #00adb5;
+}
+
+.btn-primary:hover {
+    background: #0097a7;
+}
+
+.btn-success {
+    background: #28a745;
+}
+
+.btn-success:hover {
+    background: #218838;
+}
+
+.btn-danger {
+    background: #dc3545;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+}
+
+/* LISTAS */
+ul {
+    list-style: none;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+li {
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+li:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* SELECT PERSONALIZADO */
+.tipo-apuesta-container, .partida-select-container {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.tipo-apuesta-select, .partida-select {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 12px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.tipo-apuesta-select:hover, .partida-select:hover {
+    border-color: #00adb5;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.tipo-apuesta-select i, .partida-select i {
+    transition: transform 0.3s ease;
+}
+
+.tipo-apuesta-select.abierto i, .partida-select.abierto i {
+    transform: rotate(180deg);
+}
+
+.tipo-apuesta-opciones, .partida-opciones {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #1a1a2e;
+    border: 2px solid rgba(0, 173, 181, 0.3);
+    border-radius: 10px;
+    margin-top: 5px;
+    z-index: 100;
+    display: none;
+    max-height: 300px;
+    overflow-y: auto;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.tipo-apuesta-opciones.mostrar, .partida-opciones.mostrar {
+    display: block;
+    animation: fadeInUp 0.3s ease;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.opcion-apuesta, .opcion-partida {
+    padding: 12px 15px;
+    color: #eeeeee;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.opcion-apuesta:last-child, .opcion-partida:last-child {
+    border-bottom: none;
+}
+
+.opcion-apuesta:hover, .opcion-partida:hover {
+    background: rgba(0, 173, 181, 0.2);
+    color: #00adb5;
+}
+
+.opcion-apuesta.seleccionada {
+    background: rgba(0, 173, 181, 0.3);
+    color: #00adb5;
+    font-weight: bold;
+}
+
+.opcion-apuesta i, .opcion-partida i {
+    width: 20px;
+    text-align: center;
+}
+
+/* PARTICIPANTES */
+.participante {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border-left: 4px solid #00adb5;
+}
+
+.participante-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.eliminar-participante {
+    background: rgba(220, 53, 69, 0.2);
+    color: #ff6b6b;
+    padding: 5px 10px;
+    font-size: 0.9rem;
+}
+
+.eliminar-participante:hover {
+    background: rgba(220, 53, 69, 0.4);
+}
+
+.participante-campos {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.campo-apuesta {
+    flex: 1;
+    min-width: 200px;
+}
+
+.campo-apuesta label {
+    display: block;
+    margin-bottom: 5px;
+    color: #bbbbbb;
+    font-size: 0.9rem;
+}
+
+/* POTE */
+.pote-info {
+    background: linear-gradient(135deg, rgba(0, 173, 181, 0.1) 0%, rgba(41, 128, 185, 0.1) 100%);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    margin: 25px 0;
+    border: 2px solid rgba(0, 173, 181, 0.3);
+}
+
+.pote-monto {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.pote-label {
+    color: #bbbbbb;
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.pote-valor {
+    color: #00adb5;
+    font-weight: bold;
+    margin: 0 10px;
+}
+
+.pote-monedas {
+    color: #ffd700;
+    font-size: 1.5rem;
+}
+
+.pote-desc {
+    color: #aaaaaa;
+    font-style: italic;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* RESULTADOS */
+.resultado-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.ganador-item {
+    background: rgba(40, 167, 69, 0.15);
+    border-left: 4px solid #28a745;
+}
+
+/* MODAL */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: #1a1a2e;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    border: 2px solid #00adb5;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    justify-content: flex-end;
+}
+
+.modal-actions button {
+    min-width: 120px;
+}
+
+/* PARTIDA CARD */
+.nueva-partida-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+}
+
+.nueva-partida-card:hover {
+    border-color: #00adb5;
+}
+
+/* FOOTER */
+footer {
+    margin-top: 40px;
+    text-align: center;
+    color: #666;
+    font-size: 0.9rem;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* CHECKBOX */
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #00adb5;
+}
+
+input[type="date"], input[type="time"] {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+        margin: 10px;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .tabs {
+        flex-direction: column;
+    }
+    
+    .tab-btn {
+        min-width: 100%;
+    }
+    
+    .input-group, .form-group, .participante-campos {
+        flex-direction: column;
+    }
+    
+    .input-group input, .form-group input, .campo-apuesta {
+        min-width: 100%;
+    }
+    
+    .tipo-apuesta-opciones, .partida-opciones {
+        position: fixed;
+        top: 50%;
+        left: 20px;
+        right: 20px;
+        transform: translateY(-50%);
+        max-height: 70vh;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        padding: 15px;
+    }
+    
+    .pote-monto {
+        font-size: 2rem;
+    }
+}
